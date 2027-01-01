@@ -77,8 +77,8 @@ const chroma = (value) => Math.hypot(lab(value)[1], lab(value)[2]);
 const mix = (a, b, t) => `#${hex(a).map((v, n) => Math.round(v * (1 - t) + hex(b)[n] * t).toString(16).padStart(2, "0")).join("")}`;
 
 const DEFAULT_THEME = "blackmoney";
-const THEME_KEY = "portfolio.scheme";
-const WORM_KEY = "portfolio.worm";
+const THEME_KEY = "abarnesh.scheme";
+const WORM_KEY = "abarnesh.worm";
 let currentTheme = DEFAULT_THEME;
 let openEntry = null;
 let booted = false;
@@ -147,6 +147,8 @@ const entries = [
   { id: "about", label: "whoami", kind: "about", tile: "about" },
   ...projectEntries.filter((entry) => !entry.parent),
   { id: "work", label: "work/", kind: "work", tile: "work" },
+  { id: "resume", label: "resume/", kind: "resume", tile: "resume" },
+  { id: "contact", label: "contact/", kind: "contact", tile: "contact" },
   { id: "talks", label: "talks/", kind: "talks", tile: "talks" },
   ...(childrenOf("more").length ? [{ id: "more", label: "more/", kind: "more" }] : []),
   ...(stack ? [{ id: "stack", label: "stack/", kind: "stack", tile: "stack" }] : []),
@@ -299,7 +301,7 @@ function room(used) {
 
 function projectSpec(project) {
   const { share, note } = starShare(project.stars || 0);
-  const out = [
+  const facts = [
     { segments: [[project.repo, "md-h md-h1"]] },
     ...(project.description ? [{ segments: [project.description], className: "t-dim" }] : []),
     { segments: [" "] },
@@ -310,23 +312,35 @@ function projectSpec(project) {
     ...Object.entries(project.counts || {}).map(([name, value]) => fact(name, value)),
     fact("files", project.files),
     { segments: [[pad("lang"), "t-key"], [project.language || "—", "md-code"], ...(project.license ? [["  " + project.license, "t-dim"]] : [])] },
+    { segments: [[pad("tech"), "t-key"], [project.stack?.length ? project.stack.join(" · ") : "Technology details not provided", "md-code"]] },
     { segments: [[pad("since"), "t-key"], project.created || "—", ["  pushed ", "t-dim"], project.pushed] },
   ];
+  const fallback = [
+    { segments: [[project.title || project.repo, "md-h md-h1"]] },
+    ...(project.description ? [{ segments: [project.description], className: "t-dim" }] : []),
+    { segments: [" "] },
+    { segments: [[pad("tech"), "t-key"], [project.stack?.length ? project.stack.join(" · ") : "Technology details not provided", "md-code"]] },
+    { segments: [" "] },
+    { segments: [["KEY FEATURES", "t-key"]] },
+    ...(project.features?.length ? project.features.map((feature) => ({ segments: [["  - ", "t-key"], feature] })) : [{ segments: [["  - ", "t-key"], "Not verified in provided resume"] }]),
+  ];
   const url = project.url;
+  const shots = project.images.map((image, index) => ({ ...image, repo: project.repo, file: image.file, name: image.label || fileLabel(image, index) }));
+  const blocks = [
+    { cmd: `fetch ${project.repo}`, out: project.images.length ? facts : fallback },
+    ...(project.images.length ? [{ cmd: "ls shots/", viewer: true }] : []),
+    ...(url ? [{ cmd: `open ${url.replace(/^https:\/\//, "")}`, link: { text: url.replace(/^https:\/\//, ""), href: url } }] : []),
+  ];
   return {
     cwd: `~/P/${project.repo}`,
     branch: project.branch || "main",
-    shots: project.images.map((image, index) => ({ ...image, repo: project.repo, file: image.file, name: image.label || fileLabel(image, index) })),
-    blocks: [
-      { cmd: `fetch ${project.repo}`, out },
-      { cmd: "ls shots/", viewer: true },
-      { cmd: `open ${url.replace(/^https:\/\//, "")}`, link: { text: url.replace(/^https:\/\//, ""), href: url } },
-    ],
+    shots,
+    blocks,
   };
 }
 
 function calendarBlock() {
-  return { cmd: `node calendar.mjs ${snapshot.contributions.from.slice(0, 4)}`, calendar: { days, months: months && months.from === snapshot.contributions.from && months.to === snapshot.contributions.to ? months.months : [], done: `// done · ${new Set(days.map((day) => day.date.slice(0, 7))).size} months · ${fmt(snapshot.contributions.total)} contributions` } };
+  return { cmd: `node calendar.mjs ${snapshot.contributions.from}..${snapshot.contributions.to}`, calendar: { days, months: months && months.from === snapshot.contributions.from && months.to === snapshot.contributions.to ? months.months : [], done: `// available range · ${days.length} day${days.length === 1 ? "" : "s"} · ${fmt(snapshot.contributions.total)} contribution${snapshot.contributions.total === 1 ? "" : "s"}` } };
 }
 
 function aboutSpec() {
@@ -354,7 +368,7 @@ function aboutSpec() {
           fact("followers", snapshot.followers),
           fact("stars", snapshot.stars.total, [[`  own ${fmt(snapshot.stars.own)} · marketplace ${fmt(snapshot.stars.marketplace)}`, "t-dim"]]),
           fact("repos", snapshot.stars.repositoryCount),
-          fact("contribs", snapshot.contributions.total, [[`  ${snapshot.contributions.from} → ${snapshot.contributions.to}`, "t-dim"]]),
+          fact("contribs", snapshot.contributions.total, [[`  available ${snapshot.contributions.from} → ${snapshot.contributions.to}`, "t-dim"]]),
         ],
       },
       { cmd: "ls links/", out: [{ segments: about.links.flatMap((link, k) => [...(k ? ["   "] : []), [link.name, "", link.url]]) }] },
@@ -386,6 +400,17 @@ function stackSpec() {
         cmd: "stack --tools",
         out: [...grid(stack.tools, 12), { segments: ["numbers: repos with evidence (files, topics, names)"], className: "t-dim" }],
       },
+      ...(content.about.research ? [{
+        cmd: "security-research",
+        out: [{ segments: [content.about.research], className: "t-dim" }],
+      }] : []),
+      ...(stack.skills?.length ? [{
+        cmd: "stack --skills",
+        out: stack.skills.flatMap((category) => [
+          { segments: [[category.name, "t-key"]] },
+          { segments: category.items.map((item, index) => [...(index ? ["   "] : []), item]) },
+        ]),
+      }] : []),
       ...(stack.ai?.length ? [{ cmd: "stack --ai-tools", out: [...grid(stack.ai, 12), { segments: ["listed by the owner"], className: "t-dim" }] }] : []),
       { cmd: "stack --site", out: stack.site.map((tool) => ({ segments: [{ icon: tool.icon, letter: tool.name }, " ", [tool.name.padEnd(20)], [tool.via, "t-dim"]] })) },
       calendarBlock(),
@@ -468,6 +493,8 @@ function workSpec() {
 
 function talksSpec() {
   const list = content.talks || [];
+  const empty = !list.length;
+  const emptyOut = [{ segments: [["No verified talks or events have been added.", "t-dim"]] }];
   const out = list.flatMap((talk) => [
     { segments: [[talk.when.padEnd(10), "t-dim"], talk.url ? [talk.name, "", talk.url] : [talk.name, "t-key"], ["  · " + talk.place, "t-dim"]] },
     { segments: [[" ".repeat(10)], [talk.desc || ""]], className: "t-hang" },
@@ -476,9 +503,9 @@ function talksSpec() {
     cwd: "~/talks",
     branch: null,
     blocks: [
-      { cmd: "fetch talks/", out: [fact("talks", list.length), { segments: [[pad("places"), "t-key"], [[...new Set(list.map((talk) => talk.place.split(", ").pop()))].join(", ")]] }] },
-      { cmd: "git log --format='%ad  %s' talks/", out },
-      {
+      { cmd: "fetch talks/", out: empty ? [fact("talks", 0), ...emptyOut] : [fact("talks", list.length), { segments: [[pad("places"), "t-key"], [[...new Set(list.map((talk) => talk.place.split(", ").pop()))].join(", ")]] }] },
+      { cmd: "git log --format='%ad  %s' talks/", out: empty ? emptyOut : out },
+      ...(empty ? [{ cmd: "ls photos/", out: emptyOut }] : [{
         cmd: "ls photos/",
         mount(host) {
           const cards = list.map((talk) => ({ repo: talk.name, slug: talk.name, name: talk.name, description: talk.place, included: false, palette: [], note: talk.when }));
@@ -495,6 +522,115 @@ function talksSpec() {
           });
           return archive.destroy;
         },
+      }]),
+    ],
+  };
+}
+
+function resumeSpec() {
+  const resume = content.resume;
+  const pdfNode = resume.pdfAvailable
+    ? (() => {
+        const link = make("a", "resume-download", "Download Resume PDF");
+        link.href = resume.pdf;
+        link.download = "Abarnesh_S_Resume.pdf";
+        return link;
+      })()
+    : (() => {
+        const button = make("button", "resume-download is-unavailable", "Download Resume PDF — PDF not available");
+        button.type = "button";
+        button.disabled = true;
+        return button;
+      })();
+  return {
+    cwd: "~/resume",
+    branch: null,
+    blocks: [
+      {
+        cmd: "whoami",
+        out: [
+          { segments: [[resume.identity, "md-h md-h1"]] },
+          { segments: [resume.focus], className: "t-dim" },
+        ],
+      },
+      {
+        cmd: "cat education.txt",
+        out: [{ segments: [resume.education], className: "t-dim" }],
+      },
+      {
+        cmd: "git log --format='%ad  %s' work/",
+        out: (content.work || []).flatMap((item) => [
+          { segments: [[item.when.padEnd(20), "t-dim"], item.title, ["  @ " + (item.org || ""), "t-dim"]] },
+          { segments: [[" ".repeat(20)], item.desc || ""], className: "t-hang" },
+        ]),
+      },
+      {
+        cmd: "stack --skills",
+        out: (stack?.skills || []).flatMap((category) => [
+          { segments: [[category.name, "t-key"]] },
+          { segments: category.items.map((item, index) => [...(index ? ["   "] : []), item]) },
+        ]),
+      },
+      {
+        cmd: "cat certifications.txt",
+        out: resume.certifications.map((item) => ({ segments: [["  - ", "t-key"], item] })),
+      },
+      {
+        cmd: "cat achievements.txt",
+        out: resume.achievements.map((item) => ({ segments: [["  - ", "t-key"], item] })),
+      },
+      {
+        cmd: "download resume.pdf",
+        out: [
+          { segments: [{ node: pdfNode }] },
+          ...(resume.pdfAvailable ? [] : [{ segments: [["Place the real PDF at assets/Abarnesh_S_Resume.pdf, then rebuild.", "t-dim"]] }]),
+        ],
+      },
+    ],
+  };
+}
+
+function contactSpec() {
+  const contact = content.contact;
+  const copy = make("button", "copy-email", "copy email");
+  copy.type = "button";
+  copy.addEventListener("click", async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(contact.email);
+      } else {
+        const input = make("textarea", "clipboard-fallback", contact.email);
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.append(input);
+        input.select();
+        const ok = document.execCommand("copy");
+        input.remove();
+        if (!ok) throw new Error("Clipboard fallback failed");
+      }
+      copy.textContent = "copied";
+    } catch {
+      copy.textContent = "copy failed";
+    }
+  });
+  return {
+    cwd: "~/contact",
+    branch: null,
+    blocks: [
+      {
+        cmd: "fetch contact/",
+        out: [
+          { segments: [[contact.name, "md-h md-h1"]] },
+          { segments: [[pad("location"), "t-key"], contact.location] },
+          { segments: [[pad("email"), "t-key"], [contact.email, "", `mailto:${contact.email}`], ["   ", "t-dim"], { node: copy }] },
+          { segments: [[pad("github"), "t-key"], [contact.github, "", contact.github]] },
+          { segments: [[pad("linkedin"), "t-key"], [contact.linkedin, "", contact.linkedin]] },
+        ],
+      },
+      {
+        cmd: "cat message.txt",
+        out: [{ segments: [contact.message], className: "t-dim" }],
       },
     ],
   };
@@ -541,18 +677,22 @@ function textOf(entry) {
   if (entry.kind === "more") return childrenOf("more").map((child) => `${child.data.repo} ${child.data.description || ""}`).join(" ");
   if (entry.kind === "project") return [entry.data.repo, entry.data.description, entry.data.language, entry.data.lines.join(" ")].join(" ");
   if (entry.kind === "about") return content.about.lines.join(" ");
+  if (entry.kind === "resume") return [content.resume.identity, content.resume.focus, content.resume.education, content.resume.certifications.join(" "), content.resume.achievements.join(" "), content.work.map((item) => item.title).join(" ")].join(" ");
+  if (entry.kind === "contact") return [content.contact.name, content.contact.location, content.contact.email, content.contact.github, content.contact.linkedin, content.contact.message].join(" ");
   if (entry.kind === "themes") return themes.map((theme) => `${theme.name} ${theme.description}`).join(" ");
-  return [...stack.languages, ...stack.tools, ...(stack.ai || []), ...stack.site].map((item) => item.name).join(" ");
+  return [...stack.languages, ...stack.tools, ...(stack.ai || []), ...(stack.skills || []).flatMap((category) => category.items), ...stack.site].map((item) => typeof item === "string" ? item : item.name).join(" ");
 }
 
 function barView(entry) {
   if (entry.kind === "project") {
     const p = entry.data;
-    return [["STARS", fmt(p.stars)], ["FORKS", fmt(p.forks ?? 0)], ["WATCH", fmt(p.watchers ?? 0)]];
+    return [["STARS", p.stars == null ? "—" : fmt(p.stars)], ["FORKS", p.forks == null ? "—" : fmt(p.forks)], ["WATCH", p.watchers == null ? "—" : fmt(p.watchers)]];
   }
   if (entry.kind === "themes") return [["THEMES", String(themes.length)], ["BUILT-IN", String(themes.filter((theme) => theme.included).length)]];
-  if (entry.kind === "work") return [["ROLES", String((content.work || []).filter((item) => item.kind !== "talk").length)], ["SINCE", "2021"], ["NOW", "ALBY"]];
-  if (entry.kind === "talks") return [["TALKS", String((content.talks || []).length)], ["COUNTRIES", "4"], ["SINCE", "2022"]];
+  if (entry.kind === "work") return [["ROLES", String((content.work || []).filter((item) => item.kind !== "talk").length)], ["SINCE", "2025"], ["NOW", "2026"]];
+  if (entry.kind === "resume") return [["IDENTITY", "ABARNESH S"], ["FOCUS", "CYBERSECURITY"], ["PDF", content.resume.pdfAvailable ? "AVAILABLE" : "PLACEHOLDER"]];
+  if (entry.kind === "contact") return [["EMAIL", "CLICKABLE"], ["COPY", "AVAILABLE"], ["LINKS", "2"]];
+  if (entry.kind === "talks") return (content.talks || []).length ? [["TALKS", String((content.talks || []).length)], ["COUNTRIES", String(new Set(content.talks.map((talk) => talk.place.split(", ").pop())).size)], ["SINCE", content.talks.map((talk) => talk.when.slice(-4)).sort()[0]]] : [["TALKS", "0"], ["STATUS", "NO VERIFIED TALKS"]];
   if (entry.kind === "more") return [["PROJECTS", String(childrenOf("more").length)]];
   if (entry.kind === "stack") return [["LANGS", String(stack.languages.length)], ["TOOLS", String(stack.tools.length)], ["AI", String(stack.ai?.length ?? 0)]];
   return [["REPOS", fmt(snapshot.stars.repositoryCount)], ["STARS", fmt(snapshot.stars.total)], ["FOLLOWERS", fmt(snapshot.followers)]];
@@ -594,6 +734,16 @@ function open(entry) {
     winbar.textContent = orgs.length ? `work/ — ${orgs.join(" · ")}` : "work/";
     tabFile.textContent = "/work/";
     terminal.show(workSpec());
+    cleanup = () => terminal.destroy();
+  } else if (entry.kind === "resume") {
+    winbar.textContent = "resume/ — Abarnesh S";
+    tabFile.textContent = "/resume/";
+    terminal.show(resumeSpec());
+    cleanup = () => terminal.destroy();
+  } else if (entry.kind === "contact") {
+    winbar.textContent = "contact/ — Abarnesh S";
+    tabFile.textContent = "/contact/";
+    terminal.show(contactSpec());
     cleanup = () => terminal.destroy();
   } else if (entry.kind === "talks") {
     winbar.textContent = `talks/ — ${(content.talks || []).length} talks`;

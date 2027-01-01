@@ -208,6 +208,7 @@ const projects = CONFIG.projects.map((p) => {
   ];
   return {
     repo: id,
+    title: p.name,
     url: p.url || null,
     description: p.desc,
     tag: p.tag || null,
@@ -225,6 +226,7 @@ const projects = CONFIG.projects.map((p) => {
     counts: {},
     github: full ? `https://github.com/${full}` : null,
     stack: p.stack || [],
+    features: p.features || [],
     images,
     lines,
   };
@@ -273,7 +275,7 @@ if (FETCH_GH) {
   }
   const site = [];
   for (const s of CONFIG.siteStack || []) site.push({ ...s, icon: await icon(s.name) });
-  write("site/stack.json", { fetchedAt: iso, owner: OWNER, repos: Math.min(owned.length, 80), languages, tools, ai: [], site, source: "GitHub languages API + project stacks" });
+  write("site/stack.json", { fetchedAt: iso, owner: OWNER, repos: Math.min(owned.length, 80), languages, tools, ai: [], skills: CONFIG.skills || [], site, source: "GitHub languages API + project stacks" });
 
   const LEVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
   const cal = gql(`{user(login:"${OWNER}"){followers{totalCount} contributionsCollection(from:"${YEAR}-01-01T00:00:00Z",to:"${iso}"){contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}`).user;
@@ -323,6 +325,9 @@ if (FETCH_GH) {
   const wall = readJson("wall.json");
   wall.themes = palettes.map((t) => ({ name: slug(t.name), light: t.light, source: "built-in palette", accent: t.accent, bg: t.bg, fg: t.fg, selection: t.accent, selectionText: t.bg, kinds: t.kinds, cursorline: t.cursorline }));
   write("wall.json", wall);
+  const stack = readJson("site/stack.json");
+  stack.skills = CONFIG.skills || [];
+  write("site/stack.json", stack);
 }
 
 // ---------- 6. content.json & themes.json ----------
@@ -334,12 +339,33 @@ const aboutLines = [
   "",
   ...CONFIG.links.filter((l) => !l.url.startsWith("mailto:")).map((l) => `[${l.label}](${l.url})`),
 ];
-const about = { repo: OWNER, lines: aboutLines };
+const about = { repo: OWNER, lines: aboutLines, research: CONFIG.securityResearch || "" };
+const resumePdf = CONFIG.resume?.pdf || "";
+const resumePdfAvailable = Boolean(resumePdf && fs.existsSync(path.join(ROOT, resumePdf)));
+const resume = {
+  identity: ID.name,
+  focus: CONFIG.resume?.focus || "",
+  education: CONFIG.resume?.education || "",
+  certifications: CONFIG.resume?.certifications || [],
+  achievements: CONFIG.resume?.achievements || [],
+  pdf: resumePdf ? `../${resumePdf}` : "",
+  pdfAvailable: resumePdfAvailable,
+};
+const contact = {
+  name: ID.name,
+  location: "Coimbatore, Tamil Nadu, India",
+  email: CONFIG.links.find((link) => link.label === "Email")?.url.replace(/^mailto:/, "") || "",
+  github: CONFIG.links.find((link) => link.label === "GitHub")?.url || "",
+  linkedin: CONFIG.links.find((link) => link.label === "LinkedIn")?.url || "",
+  message: CONFIG.contactMessage || "",
+};
 const themeThumbs = Object.fromEntries(themes.map((t) => [t.slug, `assets/themes/${t.slug}.svg`]));
 write("site/content.json", {
   owner: OWNER,
   fetchedAt: iso,
   about,
+  resume,
+  contact,
   projects,
   palettes,
   themeStats: {},

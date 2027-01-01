@@ -1,163 +1,56 @@
 {
- "owner": "alexrivera",
- "fetchedAt": "2026-11-25T09:11:39.315Z",
+ "owner": "abarnesh01",
+ "fetchedAt": "2027-01-01T16:53:10.957Z",
  "about": {
-  "repo": "alexrivera",
+  "repo": "abarnesh01",
   "lines": [
-   "# Alex Rivera",
+   "# Abarnesh S",
    "",
-   "Systems and full-stack engineer building developer tools, distributed storage engines, and open-source software.",
+   "I am a Computer Science and Engineering student specializing in Cybersecurity, with a focus on AI security, SOC operations, threat detection, network security, and full-stack development. I enjoy building practical security solutions that combine artificial intelligence, computer vision, automation, and software engineering.",
    "",
-   "San Francisco · Open Source",
+   "Coimbatore, Tamil Nadu, India · BE Computer Science and Engineering – Cybersecurity · KGiSL Institute of Technology and Applied Research · CGPA 7.68 · Expected 2028",
    "",
-   "[GitHub](https://github.com/alexrivera)",
-   "[LinkedIn](https://www.linkedin.com/in/alexrivera)",
-   "[X / Twitter](https://x.com/alexrivera)",
-   "[Blog](https://alexrivera.dev/blog)"
-  ]
+   "[GitHub](https://github.com/abarnesh01)",
+   "[LinkedIn](https://www.linkedin.com/in/abarnesh-s-106a34314/)"
+  ],
+  "research": "Independent security research across public and private bug bounty programs on HackerOne, Bugcrowd, and YesWeHack, including reconnaissance, vulnerability discovery, proof-of-concept development, and structured CVSS/CWE-based vulnerability reports. Focus areas include CORS misconfigurations, authorization/access-control flaws (CWE-288), information disclosure, and API security. Recon and triage tooling includes Subfinder, httpx, and Nuclei."
+ },
+ "resume": {
+  "identity": "Abarnesh S",
+  "focus": "Cybersecurity, AI Security, SOC, and Full-Stack Development.",
+  "education": "B.E. Computer Science and Engineering (Cybersecurity) · KGiSL Institute of Technology and Applied Research · CGPA 7.68 / 10 · 2024–2028 (Expected)",
+  "certifications": [
+   "APIsec Certified Practitioner — APIsec University",
+   "Google Cybersecurity Professional Certificate — Google",
+   "Ethical Hacking — Cisco Networking Academy",
+   "DRR Special Recognition — Rotaract District 3206"
+  ],
+  "achievements": [
+   "Athena CTF 2026: 23rd of 500+ teams, team CYB3RB0T5",
+   "Breach Point CTF: Top 50 nationally",
+   "Dark CTF: 31st nationally; 33 of 53 flags; 7,630 points",
+   "Trivarna CTF 2.0: Team #57 of 378; Individual #150 of 830",
+   "RIFFHACK 2026: 61st place; Individual #160 of 1,076",
+   "VIT INNOHACK 2026: Top 21 shortlist, Cybersecurity Track, team CyberBots"
+  ],
+  "pdf": "../assets/Abarnesh_S_Resume.pdf",
+  "pdfAvailable": true
+ },
+ "contact": {
+  "name": "Abarnesh S",
+  "location": "Coimbatore, Tamil Nadu, India",
+  "email": "abarnesh772@gmail.com",
+  "github": "https://github.com/abarnesh01",
+  "linkedin": "https://www.linkedin.com/in/abarnesh-s-106a34314/",
+  "message": "Open to internships, collaboration, and cybersecurity opportunities. I am happy to discuss security engineering, SOC operations, AI security, threat detection, and full-stack development."
  },
  "projects": [
   {
-   "repo": "pulsedb",
-   "url": "https://github.com/alexrivera/pulsedb",
-   "description": "An embedded time-series storage engine written in Rust with sub-millisecond range queries and vectorized compression.",
-   "tag": "Database · Rust",
-   "stars": null,
-   "language": "Rust",
-   "pushed": null,
-   "forks": null,
-   "watchers": null,
-   "issues": null,
-   "license": null,
-   "created": null,
-   "branch": "main",
-   "commits": null,
-   "files": null,
-   "counts": {},
-   "github": "https://github.com/alexrivera/pulsedb",
-   "stack": [
-    "Rust",
-    "SQLite",
-    "WebAssembly",
-    "TypeScript"
-   ],
-   "images": [
-    {
-     "file": "shots/project-1.svg",
-     "source": "shots/project-1.svg",
-     "alt": "PulseDB screenshot 1",
-     "xray": false
-    }
-   ],
-   "lines": [
-    "# PulseDB",
-    "",
-    "\u0001IMG0\u0001",
-    "",
-    "### An embedded time-series storage engine written in Rust with sub-millisecond range queries and vectorized compression.",
-    "",
-    "PulseDB is a lightweight embedded time-series database designed for edge",
-    "telemetry and local developer metrics. It features gorilla-style delta",
-    "encoding, memory-mapped segment files, and a zero-allocation query iterator.",
-    "",
-    "Built with Rust · SQLite · WebAssembly · TypeScript",
-    "",
-    "[Visit](https://github.com/alexrivera/pulsedb)"
-   ]
-  },
-  {
-   "repo": "termflow",
-   "url": "https://github.com/alexrivera/termflow",
-   "description": "A fast terminal multiplexer and task runner with live dependency graphs and structured log filtering.",
-   "tag": "CLI · Go",
-   "stars": null,
-   "language": "Go",
-   "pushed": null,
-   "forks": null,
-   "watchers": null,
-   "issues": null,
-   "license": null,
-   "created": null,
-   "branch": "main",
-   "commits": null,
-   "files": null,
-   "counts": {},
-   "github": "https://github.com/alexrivera/termflow",
-   "stack": [
-    "Go",
-    "Terminal",
-    "Docker",
-    "Linux"
-   ],
-   "images": [
-    {
-     "file": "shots/project-2.svg",
-     "source": "shots/project-2.svg",
-     "alt": "TermFlow screenshot 1",
-     "xray": false
-    }
-   ],
-   "lines": [
-    "# TermFlow",
-    "",
-    "\u0001IMG0\u0001",
-    "",
-    "### A fast terminal multiplexer and task runner with live dependency graphs and structured log filtering.",
-    "",
-    "TermFlow orchestrates local microservices and build pipelines from a single",
-    "declarative manifest. It streams colorized output, detects port conflicts",
-    "automatically, and exports execution timelines.",
-    "",
-    "Built with Go · Terminal · Docker · Linux",
-    "",
-    "[Visit](https://github.com/alexrivera/termflow)"
-   ]
-  },
-  {
-   "repo": "tracekit",
-   "url": "https://github.com/alexrivera/tracekit",
-   "description": "Zero-overhead OpenTelemetry trace viewer that runs entirely in the browser from JSONL trace dumps.",
-   "tag": "Observability · TypeScript",
-   "stars": null,
-   "language": "TypeScript",
-   "pushed": null,
-   "forks": null,
-   "watchers": null,
-   "issues": null,
-   "license": null,
-   "created": null,
-   "branch": "main",
-   "commits": null,
-   "files": null,
-   "counts": {},
-   "github": "https://github.com/alexrivera/tracekit",
-   "stack": [
-    "TypeScript",
-    "React",
-    "Canvas",
-    "OpenTelemetry"
-   ],
-   "images": [],
-   "lines": [
-    "# TraceKit",
-    "",
-    "",
-    "### Zero-overhead OpenTelemetry trace viewer that runs entirely in the browser from JSONL trace dumps.",
-    "",
-    "TraceKit lets engineers inspect distributed traces locally without spinning",
-    "up heavy observability backends. Drop a trace file into the browser and",
-    "inspect flamegraphs, critical paths, and span attributes.",
-    "",
-    "Built with TypeScript · React · Canvas · OpenTelemetry",
-    "",
-    "[Visit](https://github.com/alexrivera/tracekit)"
-   ]
-  },
-  {
-   "repo": "schemasync",
-   "url": "https://github.com/alexrivera/schemasync",
-   "description": "Automated database migration validator that catches breaking schema changes and missing indexes in CI.",
-   "tag": "Tooling · Python",
+   "repo": "safewatch",
+   "title": "SafeWatch",
+   "url": null,
+   "description": "AI-powered CCTV threat detection system for real-time behavioral threat analysis.",
+   "tag": "Flagship · AI Security",
    "stars": null,
    "language": "Python",
    "pushed": null,
@@ -170,35 +63,50 @@
    "commits": null,
    "files": null,
    "counts": {},
-   "github": "https://github.com/alexrivera/schemasync",
+   "github": null,
    "stack": [
     "Python",
-    "PostgreSQL",
-    "GitHub Actions"
+    "YOLOv8",
+    "MediaPipe",
+    "OpenCV",
+    "InsightFace",
+    "SQLite",
+    "Prometheus",
+    "Docker"
+   ],
+   "features": [
+    "Real-time object detection, pose estimation, optical flow, and face recognition",
+    "Threat fusion with a 0–100 risk score and adaptive thresholds",
+    "Watchlists, spatial analytics, rolling video evidence, and automated incident export",
+    "Privacy controls, Prometheus telemetry, active-learning / MLOps workflows, and edge-to-cloud synchronization"
    ],
    "images": [],
    "lines": [
-    "# SchemaSync",
+    "# SafeWatch",
     "",
     "",
-    "### Automated database migration validator that catches breaking schema changes and missing indexes in CI.",
+    "### AI-powered CCTV threat detection system for real-time behavioral threat analysis.",
     "",
-    "SchemaSync parses SQL and ORM migrations in pull requests, simulates lock",
-    "contention against production table statistics, and posts actionable safety",
-    "reports.",
+    "SafeWatch is an edge-optimized AI threat detection platform combining YOLOv8",
+    "object detection, MediaPipe pose estimation, optical flow, and InsightFace",
+    "face recognition for behavioral threat detection. It produces threat fusion",
+    "with a 0–100 risk score, adaptive thresholds, watchlists, spatial analytics,",
+    "rolling video evidence, automated incident export, privacy controls,",
+    "Prometheus telemetry, active-learning / MLOps workflows, and edge-to-cloud",
+    "synchronization. The platform is packaged with Docker.",
     "",
-    "Built with Python · PostgreSQL · GitHub Actions",
-    "",
-    "[Visit](https://github.com/alexrivera/schemasync)"
+    "Built with Python · YOLOv8 · MediaPipe · OpenCV · InsightFace · SQLite · Prometheus · Docker",
+    ""
    ]
   },
   {
-   "repo": "minikv",
-   "url": "https://github.com/alexrivera/minikv",
-   "description": "A minimal Raft-backed key-value store built to explore consensus algorithms and deterministic simulation testing.",
-   "tag": "Storage · C",
+   "repo": "cynex",
+   "title": "Cynex",
+   "url": null,
+   "description": "Adaptive DDoS mitigation system developed for VIT INNOHACK 2026.",
+   "tag": "AI/ML · DDoS Mitigation",
    "stars": null,
-   "language": "C",
+   "language": "Python",
    "pushed": null,
    "forks": null,
    "watchers": null,
@@ -209,34 +117,40 @@
    "commits": null,
    "files": null,
    "counts": {},
-   "github": "https://github.com/alexrivera/minikv",
+   "github": null,
    "stack": [
-    "C",
+    "Python",
     "Networking",
-    "Raft"
+    "Machine Learning"
+   ],
+   "features": [
+    "Detects abnormal traffic patterns",
+    "Filters malicious requests to help maintain service availability",
+    "Developed for VIT INNOHACK 2026 and shortlisted among the Top 21 teams"
    ],
    "images": [],
    "lines": [
-    "# MiniKV",
+    "# Cynex",
     "",
     "",
-    "### A minimal Raft-backed key-value store built to explore consensus algorithms and deterministic simulation testing.",
+    "### Adaptive DDoS mitigation system developed for VIT INNOHACK 2026.",
     "",
-    "MiniKV implements leader election, log replication, and snapshot compaction",
-    "in under 2,000 lines of C with a deterministic network simulator.",
+    "Cynex detects abnormal traffic patterns and filters malicious requests to",
+    "help maintain service availability under attack. Developed for VIT INNOHACK",
+    "2026 and shortlisted among the Top 21 teams.",
     "",
-    "Built with C · Networking · Raft",
-    "",
-    "[Visit](https://github.com/alexrivera/minikv)"
+    "Built with Python · Networking · Machine Learning",
+    ""
    ]
   },
   {
-   "repo": "dotfiles",
-   "url": "https://github.com/alexrivera/dotfiles",
-   "description": "Modular Neovim, Fish shell, and tmux configuration tuned for fast keyboard-driven development.",
-   "tag": "Config · Neovim",
+   "repo": "ai-network-traffic-dashboard",
+   "title": "AI Network Traffic Dashboard",
+   "url": null,
+   "description": "Real-time SOC dashboard for network traffic anomaly analysis and security visualization.",
+   "tag": "SOC · Network Security",
    "stars": null,
-   "language": "Lua",
+   "language": "Python",
    "pushed": null,
    "forks": null,
    "watchers": null,
@@ -247,25 +161,298 @@
    "commits": null,
    "files": null,
    "counts": {},
-   "github": "https://github.com/alexrivera/dotfiles",
+   "github": null,
    "stack": [
-    "Lua",
-    "Neovim",
-    "Shell"
+    "Python",
+    "FastAPI",
+    "React",
+    "Machine Learning"
+   ],
+   "features": [
+    "Real-time network traffic monitoring",
+    "Machine-learning anomaly detection",
+    "Live alert generation for analysts",
+    "Security visualization"
    ],
    "images": [],
    "lines": [
-    "# Dotfiles",
+    "# AI Network Traffic Dashboard",
     "",
     "",
-    "### Modular Neovim, Fish shell, and tmux configuration tuned for fast keyboard-driven development.",
+    "### Real-time SOC dashboard for network traffic anomaly analysis and security visualization.",
     "",
-    "Cross-platform terminal environment with custom Lua plugins, minimal LSP",
-    "setup, and synchronized color palettes.",
+    "A real-time SOC dashboard applying machine-learning anomaly detection to",
+    "network traffic, with live alert generation for analysts.",
     "",
-    "Built with Lua · Neovim · Shell",
+    "Built with Python · FastAPI · React · Machine Learning",
+    ""
+   ]
+  },
+  {
+   "repo": "hackastorm",
+   "title": "Hackastorm",
+   "url": null,
+   "description": "AI worker safety monitoring system for computer-vision-based hazard detection.",
+   "tag": "Computer Vision · Safety",
+   "stars": null,
+   "language": "YOLOv8",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "YOLOv8",
+    "FastAPI",
+    "React"
+   ],
+   "features": [
+    "Computer-vision workplace hazard detection",
+    "React dashboard",
+    "Instant Telegram alerts"
+   ],
+   "images": [],
+   "lines": [
+    "# Hackastorm",
     "",
-    "[Visit](https://github.com/alexrivera/dotfiles)"
+    "",
+    "### AI worker safety monitoring system for computer-vision-based hazard detection.",
+    "",
+    "HACKASTORM 2K26 is a computer-vision workplace hazard detection system with",
+    "a React dashboard and instant Telegram alerts.",
+    "",
+    "Built with YOLOv8 · FastAPI · React",
+    ""
+   ]
+  },
+  {
+   "repo": "edumentorai",
+   "title": "EduMentorAI",
+   "url": null,
+   "description": "Offline RAG learning assistant for local, internet-independent tutoring.",
+   "tag": "RAG · Offline AI",
+   "stars": null,
+   "language": "Python",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "Python",
+    "RAG",
+    "FAISS",
+    "Ollama"
+   ],
+   "features": [
+    "Offline-first RAG tutoring",
+    "Local inference with Ollama",
+    "FAISS-based retrieval",
+    "PDF upload for teachers and student querying"
+   ],
+   "images": [],
+   "lines": [
+    "# EduMentorAI",
+    "",
+    "",
+    "### Offline RAG learning assistant for local, internet-independent tutoring.",
+    "",
+    "EduMentorAI is an offline-first RAG tutoring platform with local inference",
+    "for rural Tamil Nadu students. Teachers upload PDFs and students query the",
+    "content without reliable internet.",
+    "",
+    "Built with Python · RAG · FAISS · Ollama",
+    ""
+   ]
+  },
+  {
+   "repo": "personal-detail-masking-system",
+   "title": "Personal Detail Masking System",
+   "url": null,
+   "description": "OCR-based personal information detection and masking system.",
+   "tag": "OCR · Privacy",
+   "stars": null,
+   "language": "Python",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "Python",
+    "EasyOCR"
+   ],
+   "features": [
+    "OCR-based personal information detection",
+    "Masking for Aadhaar, PAN, and phone numbers",
+    "Data-leak and identity-theft risk reduction"
+   ],
+   "images": [],
+   "lines": [
+    "# Personal Detail Masking System",
+    "",
+    "",
+    "### OCR-based personal information detection and masking system.",
+    "",
+    "A Python and EasyOCR system that masks Aadhaar, PAN, and phone numbers in",
+    "documents to reduce data-leak and identity-theft risk.",
+    "",
+    "Built with Python · EasyOCR",
+    ""
+   ]
+  },
+  {
+   "repo": "bank-data-quality-agent",
+   "title": "Bank Data Quality Agent",
+   "url": null,
+   "description": "Bank Data Quality Agent.",
+   "tag": "Automation · Data Quality",
+   "stars": null,
+   "language": null,
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [],
+   "features": [],
+   "images": [],
+   "lines": [
+    "# Bank Data Quality Agent",
+    "",
+    "",
+    "### Bank Data Quality Agent.",
+    "",
+    "Bank Data Quality Agent.",
+    ""
+   ]
+  },
+  {
+   "repo": "finger-tracking-virtual-mouse",
+   "title": "Finger-Tracking Virtual Mouse",
+   "url": null,
+   "description": "Finger-tracking virtual mouse.",
+   "tag": "Computer Vision · Interaction",
+   "stars": null,
+   "language": "MediaPipe",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "MediaPipe",
+    "OpenCV"
+   ],
+   "features": [
+    "Finger-tracking interaction",
+    "MediaPipe and OpenCV implementation"
+   ],
+   "images": [],
+   "lines": [
+    "# Finger-Tracking Virtual Mouse",
+    "",
+    "",
+    "### Finger-tracking virtual mouse.",
+    "",
+    "A finger-tracking virtual mouse built with MediaPipe and OpenCV.",
+    "",
+    "Built with MediaPipe · OpenCV",
+    ""
+   ]
+  },
+  {
+   "repo": "fusionx-website",
+   "title": "FusionX Website",
+   "url": null,
+   "description": "FusionX symposium website.",
+   "tag": "Web · Symposium",
+   "stars": null,
+   "language": null,
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [],
+   "features": [],
+   "images": [],
+   "lines": [
+    "# FusionX Website",
+    "",
+    "",
+    "### FusionX symposium website.",
+    "",
+    "FusionX website.",
+    ""
+   ]
+  },
+  {
+   "repo": "zenith-website",
+   "title": "Zenith Website",
+   "url": null,
+   "description": "Zenith symposium website.",
+   "tag": "Web · Symposium",
+   "stars": null,
+   "language": null,
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [],
+   "features": [],
+   "images": [],
+   "lines": [
+    "# Zenith Website",
+    "",
+    "",
+    "### Zenith symposium website.",
+    "",
+    "Zenith website.",
+    ""
    ]
   }
  ],
@@ -604,83 +791,58 @@
  },
  "work": [
   {
-   "when": "06/2024 – present",
-   "title": "Senior Systems Engineer",
-   "org": "CloudScale",
-   "where": "San Francisco · Hybrid",
-   "desc": "Leading the distributed query execution engine and low-latency telemetry pipeline in Rust and Go.",
-   "url": "https://example.com/cloudscale"
+   "when": "06/2026 – 07/2026",
+   "title": "Cyber Security Engineer Intern",
+   "org": "LunaBlaze Technologies",
+   "where": "Coimbatore",
+   "desc": "Gained hands-on exposure to security assessment, reconnaissance, and security tooling while supporting student-led technology projects."
   },
   {
-   "when": "03/2022 – 05/2024",
-   "title": "Software Engineer",
-   "org": "DevFlow",
-   "where": "Remote",
-   "desc": "Built CLI developer tooling, local sandbox runtimes, and real-time build log streaming for 50k+ engineers.",
-   "url": "https://example.com/devflow"
+   "when": "06/2026",
+   "title": "Cybercrime Intern",
+   "org": "Cyber Crime Police Station, Coimbatore District, Tamil Nadu Police",
+   "where": "Coimbatore",
+   "desc": "Gained practical exposure to cybercrime investigation procedures, digital forensics concepts, cyber laws, and real-world cybersecurity practices. Collaborated on CyberThozhan, an AI-powered cyber safety platform built with the Coimbatore Cybercrime Police."
   },
   {
-   "when": "01/2021 – present",
-   "title": "Core Maintainer",
-   "org": "OpenTrace",
-   "where": "Open source",
-   "desc": "Maintaining open-source distributed tracing SDKs and terminal visualization tools.",
-   "url": "https://github.com/alexrivera"
+   "when": "10/2025 – 04/2026",
+   "title": "Full-Stack Developer",
+   "org": "House of Metazord",
+   "where": "Coimbatore",
+   "desc": "Built full-stack features using React / Next.js, FastAPI, and REST APIs. Contributed to AI-based threat monitoring and anomaly detection functionality."
   },
   {
-   "when": "05/2020 – 08/2020",
-   "title": "Open Source Fellow",
-   "org": "SystemsLab",
-   "where": "Remote",
-   "desc": "Implemented zero-copy serialization primitives and benchmarked memory-mapped storage formats."
+   "when": "09/2025 – 11/2025",
+   "title": "Cybersecurity & Ethical Hacking Intern",
+   "org": "ApexPlanet Software Pvt. Ltd.",
+   "desc": "Completed a two-month internship program in Cybersecurity & Ethical Hacking."
+  },
+  {
+   "when": "08/2025",
+   "title": "Front-End Development Intern",
+   "org": "Cognifyz Technologies",
+   "desc": "Developed responsive, user-friendly front-end interfaces for web-development projects."
   }
  ],
- "talks": [
-  {
-   "name": "Systems Conf",
-   "place": "San Francisco, USA",
-   "when": "Oct 2025",
-   "lat": 37.77,
-   "lon": -122.41,
-   "desc": "Building deterministic simulation harnesses for storage engines — catching race conditions before production.",
-   "url": "https://example.com/talk-1",
-   "photos": []
-  },
-  {
-   "name": "Open Source Summit",
-   "place": "London, UK",
-   "when": "May 2024",
-   "lat": 51.51,
-   "lon": -0.13,
-   "desc": "Designing zero-dependency developer tools that run fast on every platform.",
-   "url": "https://example.com/talk-2",
-   "photos": []
-  }
- ],
+ "talks": [],
  "links": [
   {
    "label": "Email",
-   "url": "mailto:hello@alexrivera.dev"
+   "url": "mailto:abarnesh772@gmail.com"
   },
   {
    "label": "GitHub",
-   "url": "https://github.com/alexrivera"
+   "url": "https://github.com/abarnesh01"
   },
   {
    "label": "LinkedIn",
-   "url": "https://www.linkedin.com/in/alexrivera"
-  },
-  {
-   "label": "X / Twitter",
-   "url": "https://x.com/alexrivera"
-  },
-  {
-   "label": "Blog",
-   "url": "https://alexrivera.dev/blog"
+   "url": "https://www.linkedin.com/in/abarnesh-s-106a34314/"
   }
  ],
  "more": [
-  "minikv",
-  "dotfiles"
+  "bank-data-quality-agent",
+  "finger-tracking-virtual-mouse",
+  "fusionx-website",
+  "zenith-website"
  ]
 }
