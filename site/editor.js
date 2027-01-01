@@ -532,8 +532,9 @@ function resumeSpec() {
   const pdfNode = resume.pdfAvailable
     ? (() => {
         const link = make("a", "resume-download", "Download Resume PDF");
-        link.href = resume.pdf;
-        link.download = "Abarnesh_S_Resume.pdf";
+        link.href = new URL(resume.pdf, document.baseURI).href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
         return link;
       })()
     : (() => {
