@@ -690,9 +690,12 @@ function barView(entry) {
     return [["STARS", p.stars == null ? "—" : fmt(p.stars)], ["FORKS", p.forks == null ? "—" : fmt(p.forks)], ["WATCH", p.watchers == null ? "—" : fmt(p.watchers)]];
   }
   if (entry.kind === "themes") return [["THEMES", String(themes.length)], ["BUILT-IN", String(themes.filter((theme) => theme.included).length)]];
-  if (entry.kind === "work") return [["ROLES", String((content.work || []).filter((item) => item.kind !== "talk").length)], ["SINCE", "2025"], ["NOW", "2026"]];
-  if (entry.kind === "resume") return [["IDENTITY", "ABARNESH S"], ["FOCUS", "CYBERSECURITY"], ["PDF", content.resume.pdfAvailable ? "AVAILABLE" : "PLACEHOLDER"]];
-  if (entry.kind === "contact") return [["EMAIL", "CLICKABLE"], ["COPY", "AVAILABLE"], ["LINKS", "2"]];
+  if (entry.kind === "work") {
+    const years = (content.work || []).flatMap((item) => item.when.match(/\b20\d{2}\b/g) || []).map(Number);
+    return [["ROLES", String((content.work || []).filter((item) => item.kind !== "talk").length)], ["SINCE", years.length ? String(Math.min(...years)) : "—"], ["NOW", years.length ? String(Math.max(...years)) : "—"]];
+  }
+  if (entry.kind === "resume") return [["IDENTITY", content.resume.identity.toUpperCase()], ["FOCUS", (content.resume.focus.split(/[,.]/)[0] || content.resume.focus).toUpperCase()], ["PDF", content.resume.pdfAvailable ? "AVAILABLE" : "PLACEHOLDER"]];
+  if (entry.kind === "contact") return [["EMAIL", "CLICKABLE"], ["COPY", "AVAILABLE"], ["LINKS", String((content.links || []).length)]];
   if (entry.kind === "talks") return (content.talks || []).length ? [["TALKS", String((content.talks || []).length)], ["COUNTRIES", String(new Set(content.talks.map((talk) => talk.place.split(", ").pop())).size)], ["SINCE", content.talks.map((talk) => talk.when.slice(-4)).sort()[0]]] : [["TALKS", "0"], ["STATUS", "NO VERIFIED TALKS"]];
   if (entry.kind === "more") return [["PROJECTS", String(childrenOf("more").length)]];
   if (entry.kind === "stack") return [["LANGS", String(stack.languages.length)], ["TOOLS", String(stack.tools.length)], ["AI", String(stack.ai?.length ?? 0)]];
